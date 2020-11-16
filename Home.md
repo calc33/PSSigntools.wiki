@@ -1,6 +1,6 @@
 ## PSSigntools
 
-コードサイニング証明書を利用してWindowsアプリケーションに署名するために signtool.exe mage.exe 等を使用していますが、
+コードサイニング証明書を利用してWindowsアプリケーションに署名するために mage.exe 等を使用しますが、
 これらのツールはパスが通っている場所になく、インストールしているVisualStudioのバージョンによって都度パスに関する設定を
 変えなくてはならないため、環境に合わせた設定手順が不要になるように作成したPowerShellスクリプトです。<br>
 タイムスタンプサーバーはGlobalSignのものを埋め込んでいるため必要に応じて書き換えてください。
@@ -8,7 +8,8 @@
 ### sign.ps1 / sign.bat
 
 実行形式(.exe/.dll)およびPowerShellスクリプト(.ps1)に署名します。<br>
-sign.bat は sign.ps1を呼び出しているだけのバッチファイルです。
+sign.bat は sign.ps1を呼び出しているだけのバッチファイルです。<br>
+元々はsigntool.exeを呼び出していましたが、現在はPowerShellのAPIを使用しています。
 
 用例: sign.bat [/F] ファイル1 [ファイル2 ...]
 
